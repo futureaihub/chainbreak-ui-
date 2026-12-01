@@ -1,70 +1,60 @@
-# Getting Started with Create React App
+# ChainBreak — obligation dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React front end for **ChainBreak**, a supplier obligation state engine. The
+dashboard shows the obligations a supplier has committed to, which suppliers are
+at risk, and which breach records are currently active — each with its exposure,
+regulatory flags and a verifiable audit package.
 
-## Available Scripts
+## Views
 
-In the project directory, you can run:
+- **Obligation state breakdown** — obligations by state, with the last
+  verification time for each.
+- **At-risk suppliers** — suppliers whose obligations are approaching or past
+  expiry.
+- **Active breaches** — breach records with severity, detected time, exposure
+  and expiry; acknowledge or dismiss directly from the record.
+- **Audit package** — export an obligation's audit package, then verify the
+  chain for that obligation.
 
-### `npm start`
+## Configuration
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Two constants at the top of `src/App.js` point the app at its backend:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```js
+const API = "https://postgres-production-49a2.up.railway.app/api/v1";
+const TENANT = "00000000-0000-0000-0000-000000000001";
+```
 
-### `npm test`
+Every request carries the tenant as an `X-Tenant-Id` header. Change both for a
+different deployment.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Endpoints used: `/obligations/`, `/suppliers/`, `/breaches/`,
+`/breaches/{id}/{action}`, `/audit/export?obligation_id=…`,
+`/audit/verify/{id}`.
 
-### `npm run build`
+## Run locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Requires Node 18+.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+npm start      # http://localhost:3000
+npm test       # interactive test runner
+npm run build  # production bundle in build/
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deploy
 
-### `npm run eject`
+Built with Create React App (`react-scripts`), so any static host that runs
+`npm run build` works. This repository is currently deployed on Vercel at
+<https://chainbreak-ui.vercel.app>.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Note on tests
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`src/App.test.js` is still the Create React App smoke test, which asserts a
+"learn react" link that this app does not render. It fails against the current
+`App.js` and should be replaced with a real render test.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Related
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `Chainbreak-web` — the static marketing site for the same product.
